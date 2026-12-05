@@ -12,6 +12,8 @@
 | GPU | NVIDIA GeForce RTX 3060 | AMD Radeon RX 9070 XT |
 | Python | 3.11.9 | 3.12.10 |
 
+AMD 官方沒有給 9070 XT（gfx1201）用的 torch 2.6，因此 torch 版本不同。
+
 ## 1. 重新評估
 
 | Stage | 指標 | 報告 | 9070 XT 重算 |
