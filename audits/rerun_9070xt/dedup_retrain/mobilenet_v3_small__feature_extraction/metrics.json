@@ -1,0 +1,136 @@
+{
+  "experiment": "mobilenet_v3_small__feature_extraction",
+  "architecture": "mobilenet_v3_small",
+  "strategy": "feature_extraction",
+  "pretrained_source": "https://download.pytorch.org/models/mobilenet_v3_small-047dcff4.pth",
+  "epochs": 15,
+  "best_epoch": 2,
+  "seed": 42,
+  "input_size": 224,
+  "batch_size": 32,
+  "optimizer": "AdamW",
+  "head_learning_rate": 0.001,
+  "backbone_learning_rate": 0,
+  "weight_decay": 0.0001,
+  "scheduler": "CosineAnnealingLR",
+  "augmentation": "none",
+  "parameters": 1524006,
+  "trainable_parameters": 596998,
+  "trainable_layers": [
+    "classifier.0.weight",
+    "classifier.0.bias",
+    "classifier.3.weight",
+    "classifier.3.bias"
+  ],
+  "checkpoint_bytes": 6206889,
+  "training_seconds": 52.06466250000085,
+  "metrics": {
+    "accuracy": 0.9962962962962963,
+    "macro_precision": 0.9963768115942028,
+    "macro_recall": 0.9962962962962963,
+    "macro_f1": 0.9962958389924682,
+    "confusion_matrix": [
+      [
+        45,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        45,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        45,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        45,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        45,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        44
+      ]
+    ],
+    "per_class": {
+      "crazing": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "inclusion": {
+        "precision": 0.9782608695652174,
+        "recall": 1.0,
+        "f1-score": 0.989010989010989,
+        "support": 45.0
+      },
+      "patches": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "pitted_surface": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "rolled_in_scale": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "scratches": {
+        "precision": 1.0,
+        "recall": 0.9777777777777777,
+        "f1-score": 0.9887640449438202,
+        "support": 45.0
+      },
+      "accuracy": 0.9962962962962963,
+      "macro avg": {
+        "precision": 0.9963768115942028,
+        "recall": 0.9962962962962963,
+        "f1-score": 0.9962958389924682,
+        "support": 270.0
+      },
+      "weighted avg": {
+        "precision": 0.9963768115942028,
+        "recall": 0.9962962962962963,
+        "f1-score": 0.9962958389924682,
+        "support": 270.0
+      }
+    },
+    "loss": 0.029281781061931893
+  },
+  "checkpoint": "experiments/mobilenet_v3_small__feature_extraction/best.pth"
+}
