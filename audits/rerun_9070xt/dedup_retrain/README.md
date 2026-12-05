@@ -13,7 +13,7 @@
 1. Train：移除 audit `confirmed_pairs[].train` 列出的 190 張不重複影像，1,260 → 1,070 張。
 2. Validation：270 張不動。
 3. 用原本的 `src/train.py` 在 Stage 2 的複本上重訓 2×2 四組；seed=42、15 epochs、batch=32、AdamW、224×224，設定與正式實驗相同。
-4. 環境：AMD Radeon RX 9070 XT，torch 2.15.0+rocm10.2.0（正式實驗為 RTX 3060，torch 2.6.0+cu124）。
+4. 環境：AMD Radeon RX 9070 XT、Python 3.12.10（正式實驗為 NVIDIA GeForce RTX 3060、Python 3.11.9）。
 
 重現：
 
@@ -38,6 +38,6 @@ python tools/stage2_dedup_experiment.py --data "<classification 資料夾>" --wo
 
 - 只跑一次、單一 seed，差 1 張可能只是隨機波動。
 - Train 同時少了 15%，分數變化不能全部歸因於去除重疊。
-- 硬體與 torch 版本和正式實驗不同。
+- 硬體與環境和正式實驗不同。
 - Validation 仍是同一批，且用於選模型與 epoch，分數偏樂觀。
 - 190 張是已確認的下限，不代表其餘 Train 影像都沒有重疊。

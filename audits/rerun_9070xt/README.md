@@ -11,11 +11,6 @@
 | --- | --- | --- |
 | GPU | NVIDIA GeForce RTX 3060 | AMD Radeon RX 9070 XT |
 | Python | 3.11.9 | 3.12.10 |
-| torch | 2.6.0+cu124 | 2.15.0+rocm10.2.0 |
-| torchvision | 0.21.0 | 0.29.2+rocm10.2.0 |
-| ultralytics | 8.3.238 | 8.3.238 |
-
-AMD 官方沒有給 9070 XT（gfx1201）用的 torch 2.6，因此 torch 版本不同。其餘套件依各 Stage 的 `requirements.txt`。
 
 ## 1. 重新評估
 
@@ -29,7 +24,7 @@ AMD 官方沒有給 9070 XT（gfx1201）用的 torch 2.6，因此 torch 版本�
 | 3 | conf=0.25 Micro P／R | 70.68%／69.58% | 70.57%／69.58% |
 | 3 | 官方 max-F1 點 Macro P／R | 68.64%／69.77% | 68.56%／70.02% |
 
-Stage 3 的小差異應來自 GPU 與 torch 版本不同：浮點誤差讓 1 個分數接近 0.25 的框跨過門檻。推論時間在不同硬體上量測，不與報告比較。
+Stage 3 的小差異應來自 GPU 與環境不同：浮點誤差讓 1 個分數接近 0.25 的框跨過門檻。推論時間在不同硬體上量測，不與報告比較。
 
 執行方式（各 Stage 根目錄；`<STUDENT_PUBLIC>` 為課程資料根目錄）：
 
