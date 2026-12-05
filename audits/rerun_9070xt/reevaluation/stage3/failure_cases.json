@@ -1,0 +1,266 @@
+[
+  {
+    "image": "VAL_0001.png",
+    "matches": [],
+    "false_positives": [
+      {
+        "class_id": 0,
+        "confidence": 0.2682086229324341,
+        "bbox": [
+          14.144630432128906,
+          31.155757904052734,
+          140.94876098632812,
+          86.25653076171875
+        ],
+        "best_same_class_iou": 0.20855617301606325,
+        "kind": "poor_localization"
+      }
+    ],
+    "false_negatives": [
+      {
+        "class_id": 0,
+        "bbox": [
+          1.0000000000000009,
+          1.0000000000000009,
+          141.0,
+          50.0
+        ]
+      },
+      {
+        "class_id": 0,
+        "bbox": [
+          1.0000000000000009,
+          106.99999999999999,
+          119.0,
+          162.0
+        ]
+      }
+    ],
+    "figure": "experiments/figures/failure_01_VAL_0001.png"
+  },
+  {
+    "image": "VAL_0046.png",
+    "matches": [
+      {
+        "prediction": {
+          "class_id": 1,
+          "confidence": 0.7883303761482239,
+          "bbox": [
+            19.73670196533203,
+            53.42174530029297,
+            46.21967315673828,
+            97.60646057128906
+          ]
+        },
+        "ground_truth_index": 2,
+        "iou": 0.8668567233528358
+      },
+      {
+        "prediction": {
+          "class_id": 1,
+          "confidence": 0.7101101279258728,
+          "bbox": [
+            22.517709732055664,
+            13.667774200439453,
+            36.693878173828125,
+            43.22538375854492
+          ]
+        },
+        "ground_truth_index": 0,
+        "iou": 0.8268001857297769
+      }
+    ],
+    "false_positives": [
+      {
+        "class_id": 1,
+        "confidence": 0.7769177556037903,
+        "bbox": [
+          16.52994155883789,
+          131.7918243408203,
+          37.47958755493164,
+          188.5507049560547
+        ],
+        "best_same_class_iou": 0.4464680122450673,
+        "kind": "poor_localization"
+      },
+      {
+        "class_id": 1,
+        "confidence": 0.5792960524559021,
+        "bbox": [
+          19.239944458007812,
+          53.8019905090332,
+          44.94797134399414,
+          114.8697280883789
+        ],
+        "best_same_class_iou": 0.6607885787299641,
+        "kind": "false_positive"
+      }
+    ],
+    "false_negatives": [
+      {
+        "class_id": 1,
+        "bbox": [
+          18.0,
+          93.0,
+          42.0,
+          186.0
+        ]
+      }
+    ],
+    "figure": "experiments/figures/failure_02_VAL_0046.png"
+  },
+  {
+    "image": "VAL_0077.png",
+    "matches": [
+      {
+        "prediction": {
+          "class_id": 1,
+          "confidence": 0.7039252519607544,
+          "bbox": [
+            151.37060546875,
+            14.627876281738281,
+            168.10006713867188,
+            57.61071014404297
+          ]
+        },
+        "ground_truth_index": 1,
+        "iou": 0.7625064021767418
+      },
+      {
+        "prediction": {
+          "class_id": 1,
+          "confidence": 0.6598902344703674,
+          "bbox": [
+            152.0377197265625,
+            26.442947387695312,
+            195.30035400390625,
+            198.96629333496094
+          ]
+        },
+        "ground_truth_index": 0,
+        "iou": 0.7002466023965166
+      }
+    ],
+    "false_positives": [
+      {
+        "class_id": 5,
+        "confidence": 0.5397019982337952,
+        "bbox": [
+          40.61803436279297,
+          52.344303131103516,
+          64.85460662841797,
+          198.91192626953125
+        ],
+        "best_same_class_iou": 0.0,
+        "kind": "false_positive"
+      },
+      {
+        "class_id": 5,
+        "confidence": 0.30239400267601013,
+        "bbox": [
+          42.00889205932617,
+          53.721771240234375,
+          64.26438903808594,
+          163.591552734375
+        ],
+        "best_same_class_iou": 0.0,
+        "kind": "false_positive"
+      }
+    ],
+    "false_negatives": [],
+    "figure": "experiments/figures/failure_03_VAL_0077.png"
+  },
+  {
+    "image": "VAL_0106.png",
+    "matches": [
+      {
+        "prediction": {
+          "class_id": 2,
+          "confidence": 0.8132071495056152,
+          "bbox": [
+            129.30331420898438,
+            0.0,
+            184.0388641357422,
+            114.79608154296875
+          ]
+        },
+        "ground_truth_index": 1,
+        "iou": 0.9361803169103704
+      },
+      {
+        "prediction": {
+          "class_id": 2,
+          "confidence": 0.5596710443496704,
+          "bbox": [
+            0.0,
+            155.67803955078125,
+            39.19844055175781,
+            199.93324279785156
+          ]
+        },
+        "ground_truth_index": 0,
+        "iou": 0.7357274282989018
+      }
+    ],
+    "false_positives": [
+      {
+        "class_id": 2,
+        "confidence": 0.49928018450737,
+        "bbox": [
+          66.67810821533203,
+          0.0,
+          122.93966674804688,
+          13.38461685180664
+        ],
+        "best_same_class_iou": 0.0,
+        "kind": "false_positive"
+      },
+      {
+        "class_id": 2,
+        "confidence": 0.25973284244537354,
+        "bbox": [
+          0.019829273223876953,
+          126.14480590820312,
+          37.9554328918457,
+          199.74412536621094
+        ],
+        "best_same_class_iou": 0.4541824684578762,
+        "kind": "poor_localization"
+      }
+    ],
+    "false_negatives": [],
+    "figure": "experiments/figures/failure_04_VAL_0106.png"
+  },
+  {
+    "image": "VAL_0145.png",
+    "matches": [
+      {
+        "prediction": {
+          "class_id": 3,
+          "confidence": 0.7771567106246948,
+          "bbox": [
+            136.17356872558594,
+            0.5461502075195312,
+            199.60128784179688,
+            199.98678588867188
+          ]
+        },
+        "ground_truth_index": 1,
+        "iou": 0.9785230604109394
+      }
+    ],
+    "false_positives": [],
+    "false_negatives": [
+      {
+        "class_id": 3,
+        "bbox": [
+          12.999999999999995,
+          1.0000000000000009,
+          104.0,
+          133.0
+        ]
+      }
+    ],
+    "figure": "experiments/figures/failure_05_VAL_0145.png"
+  }
+]

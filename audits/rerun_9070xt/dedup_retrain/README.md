@@ -6,7 +6,7 @@
 
 ## 背景
 
-各 Stage 報告只寫「一組完全相同影像」（TRN_0504 與 VAL_0101）。[`../stage2_validation_audit.json`](../stage2_validation_audit.json) 的複核則確認 Validation 至少 148／270 張與 Train 有裁切重疊（至少 25% 面積像素完全相同），共 217 對。
+各 Stage 報告只寫「一組完全相同影像」（TRN_0504 與 VAL_0101）。[`../../stage2_validation_audit.json`](../../stage2_validation_audit.json) 的複核則確認 Validation 至少 148／270 張與 Train 有裁切重疊（至少 25% 面積像素完全相同），共 217 對。
 
 ## 做法
 
