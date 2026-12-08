@@ -63,3 +63,7 @@ tools/benchmark_deployment.py --stage 1|2|3 --data-root data/STUDENT_PUBLIC
 ```
 
 報告工具使用 reportlab 與微軟正黑體；驗證工具使用 pypdf／Pillow。`tmp/` 是報告渲染及檢查暫存，不納入 Git。
+
+## 延伸功能
+
+FactoryVision 延伸分支增加 YOLO 信心值門檻的五折評估、分類模型 Grad-CAM 與 Streamlit 單張分析介面。請參考 [整體開發說明](docs/factoryvision-enhancement.md)、[門檻實驗報告](audits/threshold_optimization/README.md)、[Grad-CAM 稽核說明](audits/gradcam/README.md) 與 [Mac M1 安裝及操作方式](demo/README.md)。
