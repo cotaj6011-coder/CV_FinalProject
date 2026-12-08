@@ -19,7 +19,7 @@ from demo.services.inference import results_at_threshold
 from demo.utils.device import run_with_cpu_fallback
 from demo.utils.image import annotate, decode_image
 from tools.factoryvision_common import THRESHOLD_REPORT, filter_detections, read_json, stage_config, stage_module
-from tools.optimize_threshold import GRID, SOURCE, image_sweep, source_groups
+from tools.optimize_threshold import GRID, SOURCE, five_folds, image_sweep, source_groups
 from tools.visualize_gradcam import run as run_gradcam
 
 
@@ -78,6 +78,14 @@ class ThresholdTests(unittest.TestCase):
             by_group[row["group"]].add(row["fold"])
         self.assertTrue(all(len(folds) == 1 for folds in by_group.values()))
         self.assertEqual({row["fold"] for row in rows}, {"1", "2", "3", "4", "5"})
+        images = sorted(expected)
+        groups = [expected[image] for image in images]
+        actual_folds = {
+            images[i]: str(fold)
+            for fold, (_, test) in enumerate(five_folds(groups, self.config["seed"]), 1)
+            for i in test
+        }
+        self.assertEqual(actual_folds, {row["image"]: row["fold"] for row in rows})
 
     def test_external_group_manifest_requires_full_coverage(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -121,6 +129,7 @@ class ModelTests(unittest.TestCase):
                 explanation = gradcam(model, self.image, classify(model, self.image)["class_id"])
                 self.assertEqual(explanation["target_layer"], layer)
                 self.assertEqual(explanation["feature_shape"], shape)
+                self.assertFalse(explanation["flat"])
                 for kind in ("heatmap", "overlay"):
                     self.assertEqual(explanation[kind].size, self.image.size)
                     self.assertEqual(explanation[kind].mode, "RGB")

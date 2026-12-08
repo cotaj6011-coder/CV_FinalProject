@@ -5,14 +5,13 @@ import csv
 import hashlib
 import json
 import math
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from sklearn.model_selection import GroupKFold, KFold
 
 if __package__:
     from .factoryvision_common import ROOT, read_json, stage_config, stage_module, stage_root
@@ -64,6 +63,27 @@ def source_groups(records, manifest=None):
     groups = {image: leader(image) for image in images}
     mode = "confirmed_overlap_groups" if len(set(groups.values())) < len(images) else "image_kfold"
     return groups, mode
+
+
+def five_folds(group_ids, seed):
+    members = defaultdict(list)
+    for index, group in enumerate(group_ids):
+        members[group].append(index)
+    if len(members) < 5:
+        raise ValueError("五折保留評估至少需要五個來源群組。")
+
+    def priority(group):
+        # 固定同大小群組的次序，避免套件版本或檔名中的類別順序改變分折。
+        tie = hashlib.sha256(f"{seed}:{group}".encode("utf-8")).digest()
+        return -len(members[group]), tie, group
+
+    folds = [[] for _ in range(5)]
+    for group in sorted(members, key=priority):
+        smallest = min(range(len(folds)), key=lambda i: (len(folds[i]), i))
+        folds[smallest].extend(members[group])
+    all_indices = set(range(len(group_ids)))
+    for test in folds:
+        yield sorted(all_indices.difference(test)), sorted(test)
 
 
 def validate_records(records, config):
@@ -129,7 +149,7 @@ def select_thresholds(counts, baseline_index):
 def describe(counts, names, thresholds):
     by_class = [scores(row) for row in counts]
     yield "micro", "", scores(counts.sum(axis=0))
-    macro = {key: sum(row[key] for row in by_class) / len(names) for key in KEYS[3:]}
+    macro = {key: math.fsum(row[key] for row in by_class) / len(names) for key in KEYS[3:]}
     yield "macro", "", dict.fromkeys(KEYS[:3], "") | macro
     for name, threshold, metrics in zip(names, thresholds, by_class):
         yield name, threshold, metrics
@@ -151,24 +171,25 @@ def figures(output, comparison, sweep, names):
     ax.grid(alpha=0.2)
     save(fig, "precision_recall_curve")
 
+    titles = {"full_data": "Full validation set", "out_of_fold": "Held-out folds"}
     fig, axes = plt.subplots(2, 1, figsize=(10, 7), sharex=True)
-    for ax, scope in zip(axes, ("full_data", "out_of_fold")):
+    for ax, scope in zip(axes, titles):
         for index, mode in enumerate(MODES):
             rows = {r["class_name"]: r for r in comparison if r["scope"] == scope and r["mode"] == mode}
             ax.bar(np.arange(len(names)) + (index - 1.5) * 0.19,
                    [rows[name]["recall"] for name in names], width=0.18, label=mode)
-        ax.set(title=scope, ylabel="Recall", ylim=(0, 1.05))
+        ax.set(title=titles[scope], ylabel="Recall", ylim=(0, 1.15), yticks=np.arange(0, 1.01, 0.2))
         ax.legend(ncol=4)
     axes[-1].set_xticks(range(len(names)), names)
     save(fig, "per_class_recall")
 
     fig, axes = plt.subplots(1, 2, figsize=(9, 4), sharey=True)
-    for ax, scope in zip(axes, ("full_data", "out_of_fold")):
+    for ax, scope in zip(axes, titles):
         rows = [r for r in comparison if r["scope"] == scope and r["class_name"] == "micro"]
         x = np.arange(len(rows))
         ax.bar(x - 0.18, [r["fn"] for r in rows], width=0.35, label="FN")
         ax.bar(x + 0.18, [r["fp"] for r in rows], width=0.35, label="FP")
-        ax.set(xticks=x, xticklabels=[r["mode"] for r in rows], title=scope)
+        ax.set(xticks=x, xticklabels=[r["mode"] for r in rows], title=titles[scope])
         ax.legend()
     axes[0].set_ylabel("Boxes")
     save(fig, "failure_comparison")
@@ -185,11 +206,7 @@ def run(manifest):
     groups, split = source_groups(records, manifest)
     group_ids = [groups[row["image"]] for row in records]
     seed = config["seed"]
-    if split == "image_kfold":
-        folds = KFold(5, shuffle=True, random_state=seed).split(records)
-    else:
-        # 依群組大小平衡分折，固定影像排序使各次分割可重現。
-        folds = GroupKFold(5).split(records, groups=group_ids)
+    folds = five_folds(group_ids, seed)
 
     images = image_sweep(records, len(names), iou)
     totals = images.sum(axis=0)
@@ -235,7 +252,8 @@ def run(manifest):
         "predictions_sha256": hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
         "class_order": names, "matching_iou": iou, "baseline_verified": True,
         "search_grid": {"start": 0.01, "stop": 0.90, "step": 0.01},
-        "split": split, "seed_for_image_kfold": seed, "images": len(records),
+        "split": split, "split_seed": seed, "images": len(records),
+        "split_order": "largest groups first; SHA-256(seed:group); smallest fold then fold number",
         "groups": len(multiplicities), "multi_image_groups": sum(n > 1 for n in multiplicities.values()),
         "full_data": {mode: dict(zip(names, GRID[idx].tolist())) for mode, idx in full.items()},
         "folds": fold_thresholds,
