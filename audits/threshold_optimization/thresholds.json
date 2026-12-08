@@ -1,0 +1,255 @@
+{
+  "source": "submission/Team07_Stage3/experiments/validation_predictions.json",
+  "predictions_sha256": "7337fb8acb35baf8444751e8a7053ed2bfd00c96c7a435cecb4697f9b8c4877f",
+  "class_order": [
+    "crazing",
+    "inclusion",
+    "patches",
+    "pitted_surface",
+    "rolled_in_scale",
+    "scratches"
+  ],
+  "matching_iou": 0.5,
+  "baseline_verified": true,
+  "search_grid": {
+    "start": 0.01,
+    "stop": 0.9,
+    "step": 0.01
+  },
+  "split": "confirmed_overlap_groups",
+  "seed_for_image_kfold": 42,
+  "images": 270,
+  "groups": 249,
+  "multi_image_groups": 19,
+  "full_data": {
+    "T0": {
+      "crazing": 0.25,
+      "inclusion": 0.25,
+      "patches": 0.25,
+      "pitted_surface": 0.25,
+      "rolled_in_scale": 0.25,
+      "scratches": 0.25
+    },
+    "T1": {
+      "crazing": 0.24,
+      "inclusion": 0.24,
+      "patches": 0.24,
+      "pitted_surface": 0.24,
+      "rolled_in_scale": 0.24,
+      "scratches": 0.24
+    },
+    "T2": {
+      "crazing": 0.19,
+      "inclusion": 0.24,
+      "patches": 0.41,
+      "pitted_surface": 0.41,
+      "rolled_in_scale": 0.2,
+      "scratches": 0.54
+    },
+    "T3": {
+      "crazing": 0.11,
+      "inclusion": 0.13,
+      "patches": 0.24,
+      "pitted_surface": 0.1,
+      "rolled_in_scale": 0.17,
+      "scratches": 0.43
+    }
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "fit_images": 216,
+      "held_out_images": 54,
+      "modes": {
+        "T0": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "T1": [
+          0.24,
+          0.24,
+          0.24,
+          0.24,
+          0.24,
+          0.24
+        ],
+        "T2": [
+          0.18,
+          0.24,
+          0.5,
+          0.28,
+          0.2,
+          0.54
+        ],
+        "T3": [
+          0.1,
+          0.13,
+          0.24,
+          0.11,
+          0.17,
+          0.43
+        ]
+      }
+    },
+    {
+      "fold": 2,
+      "fit_images": 216,
+      "held_out_images": 54,
+      "modes": {
+        "T0": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "T1": [
+          0.24,
+          0.24,
+          0.24,
+          0.24,
+          0.24,
+          0.24
+        ],
+        "T2": [
+          0.19,
+          0.24,
+          0.49,
+          0.41,
+          0.2,
+          0.54
+        ],
+        "T3": [
+          0.11,
+          0.13,
+          0.24,
+          0.1,
+          0.17,
+          0.43
+        ]
+      }
+    },
+    {
+      "fold": 3,
+      "fit_images": 216,
+      "held_out_images": 54,
+      "modes": {
+        "T0": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "T1": [
+          0.28,
+          0.28,
+          0.28,
+          0.28,
+          0.28,
+          0.28
+        ],
+        "T2": [
+          0.17,
+          0.24,
+          0.5,
+          0.41,
+          0.24,
+          0.54
+        ],
+        "T3": [
+          0.11,
+          0.13,
+          0.24,
+          0.1,
+          0.16,
+          0.43
+        ]
+      }
+    },
+    {
+      "fold": 4,
+      "fit_images": 216,
+      "held_out_images": 54,
+      "modes": {
+        "T0": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "T1": [
+          0.24,
+          0.24,
+          0.24,
+          0.24,
+          0.24,
+          0.24
+        ],
+        "T2": [
+          0.22,
+          0.24,
+          0.33,
+          0.28,
+          0.2,
+          0.54
+        ],
+        "T3": [
+          0.1,
+          0.13,
+          0.24,
+          0.12,
+          0.18,
+          0.43
+        ]
+      }
+    },
+    {
+      "fold": 5,
+      "fit_images": 216,
+      "held_out_images": 54,
+      "modes": {
+        "T0": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "T1": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "T2": [
+          0.19,
+          0.42,
+          0.5,
+          0.28,
+          0.2,
+          0.46
+        ],
+        "T3": [
+          0.14,
+          0.13,
+          0.25,
+          0.25,
+          0.19,
+          0.43
+        ]
+      }
+    }
+  ]
+}
