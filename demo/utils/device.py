@@ -31,8 +31,9 @@ def mps_unsupported(error, device):
         or any(fragment in message for fragment in (
             "not currently implemented for the mps", "not implemented for 'mps'",
             "not implemented for mps", "not supported on mps", "mps does not support",
-            "mps backend out of memory", "could not run",
+            "mps backend out of memory",
         ))
+        or ("could not run" in message and "mps" in message)
     )
 
 
