@@ -48,7 +48,7 @@ T2 在全資料上的 Micro F1 為 71.32%，五折保留結果為 70.22%。T3 �
 
 ```sh
 python tools/optimize_threshold.py
-python tools/visualize_gradcam.py --data-root data/STUDENT_PUBLIC --device cpu
+python tools/visualize_gradcam.py --data-root data/STUDENT_PUBLIC --device cpu --failure-limit 270
 streamlit run demo/app.py
 python -m compileall -q demo tests tools
 python -m unittest discover -s tests -v
@@ -63,7 +63,7 @@ git diff --exit-code origin/main...HEAD -- submission/ audits/rerun_9070xt/
 ## 研究限制及交付狀態
 
 - 已交付四種門檻策略、實際五折數據、Grad-CAM 程式及真實 checkpoint 煙霧測試、Streamlit 與操作手冊。整個分支沿用原 checkpoint。
-- 缺課程原始影像，因此尚未生成每類五張的真實熱力圖、配對圖表與錯分影像分析。資料放置和執行方式見 [Grad-CAM 說明](../audits/gradcam/README.md)。
+- 已使用提供的 270 張課程分類驗證影像生成每類五張的配對 Grad-CAM，並逐張檢視 Stage 1 的全部六個錯分案例。Stage 2 在同一驗證集無錯分。見 [Grad-CAM 報告](../audits/gradcam/README.md)。
 - 原驗證集已用於選 checkpoint，分折只能檢驗門檻的相對表現。來源群組由既有重疊證據推得，缺完整鋼捲及批次資料，無法確保隱含同源影像全被隔離。分類驗證集已確認至少 148 張與訓練集有面積 ≥25% 的相同像素區域。Grad-CAM 只提供局部響應的視覺化。
 - 指標基於既有 YOLO 預測與 NMS 上限，僅衡量操作點。原 mAP@0.5 為 73.35%，延伸沒有重算 mAP。上傳影像上的 softmax 及 YOLO 信心值未經獨立產線驗證，定位結果不能直接判定產品合格。
 - `submission/` 的已追蹤內容經 Git 差異核對。本次基準版本未包含 `audits/rerun_9070xt/`，分支未觸碰該路徑。

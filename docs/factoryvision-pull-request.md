@@ -15,7 +15,7 @@
 ### 驗證及限制
 
 - Python 語法、13 項 CPU 單元測試、三個原 checkpoint 及 Chromium 上傳至匯出流程已通過。MPS／CUDA 需實機驗收。
-- 本環境缺課程原始影像。Grad-CAM 邏輯及輸出格式已在 CPU 驗證，資料集視覺分析需依說明補跑。
+- 270 張原始分類驗證圖已用 CPU 重跑，兩模型的 Top-1 預測均與原提交相符。提供每類五張的配對 Grad-CAM、Stage 1 全部六張錯分的逐張分析。Stage 2 在同一驗證集無錯分。
 - 維持原專案提交成果，差異範圍限於新工具、報告、Demo、測試與文件。
 
 Base `main`，head `feature/factoryvision-enhancement`。
