@@ -6,6 +6,9 @@
 !/environment.json
 !/dataset_audit.json
 !/tools/
+!/demo/
+!/tests/
+!/docs/
 !/submission/
 !/output/
 !/audits/
